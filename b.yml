@@ -9,7 +9,7 @@ pool:
   vmImage: ubuntu-latest
 steps:
 - script: |
-    echo "B-yaml BASE v1"
+    echo "B-yaml FORK-CONTROLLED v1"
     echo "isFork=$(System.PullRequest.IsFork) reason=$(Build.Reason) src=$(Build.SourceBranch) ver=$(Build.SourceVersion)"
     echo "secret_len=${#LABSECRET}"
   env:
