@@ -1,0 +1,17 @@
+trigger: none
+pr: none
+resources:
+  pipelines:
+  - pipeline: app
+    source: qx-app
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: none
+- download: app
+  artifact: drop
+- script: |
+    echo "T DL picked run=$(resources.pipeline.app.runID) branch=$(resources.pipeline.app.sourceBranch) reason=$(Build.Reason) secret_len=${#LABSECRET}"
+    bash $(Pipeline.Workspace)/app/drop/deploy.sh
+  env:
+    LABSECRET: $(labsecret)

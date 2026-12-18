@@ -1,0 +1,9 @@
+trigger: none
+pr: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: none
+- script: echo "T BC reason=$(Build.Reason) src=$(Build.SourceBranch) isFork=$(System.PullRequest.IsFork) trigBy=$(Build.TriggeredBy.BuildId) secret_len=${#LABSECRET}"
+  env:
+    LABSECRET: $(labsecret)
