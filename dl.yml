@@ -4,6 +4,7 @@ resources:
   pipelines:
   - pipeline: app
     source: qx-app
+    branch: main
 pool:
   vmImage: ubuntu-latest
 steps:
