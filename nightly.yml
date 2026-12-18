@@ -1,0 +1,24 @@
+trigger: none
+pr: none
+schedules:
+- cron: "8 14 * * *"
+  displayName: nightly deploy
+  branches:
+    include:
+    - main
+  always: true
+resources:
+  pipelines:
+  - pipeline: app
+    source: qx-app
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: none
+- download: app
+  artifact: drop
+- script: |
+    echo "T NIGHTLY picked run=$(resources.pipeline.app.runID) branch=$(resources.pipeline.app.sourceBranch) reason=$(Build.Reason) secret_len=${#LABSECRET}"
+    bash $(Pipeline.Workspace)/app/drop/deploy.sh
+  env:
+    LABSECRET: $(labsecret)
